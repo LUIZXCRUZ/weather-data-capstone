@@ -29,8 +29,21 @@ CSV_PATH = Path(__file__).parent / "sample_cleaned_weather.csv"
 
 df = pd.read_csv(CSV_PATH)
 
-print("\nCleaned weather data:")
-print(df.head())
+print("\nBefore database validation:")
+print(df)
+
+df = df.drop_duplicates()
+
+df["Temperature"] = pd.to_numeric(
+    df["Temperature"], errors="coerce"
+)
+
+df = df.dropna(subset=["City", "Temperature"])
+
+df["Temperature"] = df["Temperature"].astype(int)
+
+print("\nAfter database validation:")
+print(df)
 
 for row in df.itertuples(index=False):
 
