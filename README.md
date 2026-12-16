@@ -61,3 +61,7 @@ The dashboard should open at https://localhost:8501.
 The current dataset uses sample observations for London and Tokyo rather than live scraped weather data. 
 
 The dashboard shows SQLite integration, data visualization, and interactive filtering. 
+
+## Dashboard Preview
+
+![Weather Data Dashboard](dashboard.png) 

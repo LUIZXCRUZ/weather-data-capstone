@@ -22,7 +22,7 @@ with sqlite3.connect(DB_PATH) as conn:
     )
 
 st.subheader("Weather Observations")
-st.dataframe(df, use_container_width=True)
+st.dataframe(df, width="stretch")
 
 st.subheader("🌡️ Temperature by City")
 
@@ -47,7 +47,7 @@ if not filtered_df.empty:
         }
     )
 
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 else:
     st.warning("Please select at least one city.")
 
@@ -72,7 +72,7 @@ if not filtered_df.empty:
         }
     )
 
-    st.plotly_chart(wind_fig, use_container_width=True)
+    st.plotly_chart(wind_fig, width="stretch")
 else:
     st.info("Select a city to view wind speeds.")
 
@@ -106,7 +106,7 @@ if not filtered_df.empty:
         marker=dict(line=dict(color="white", width=2))
     )
 
-    st.plotly_chart(weather_fig, use_container_width=True)
+    st.plotly_chart(weather_fig, width="stretch")
 
 else:
     st.info("Select a city to view weather conditions.")
